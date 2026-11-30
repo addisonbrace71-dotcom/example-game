@@ -21,9 +21,19 @@ public class Game {
     public static void addInventoryItem(Item item) {
         inventory.add(item);
     }
+    public static void removeInventoryItem(Item item) {
+    	inventory.remove(item);
+    }
     public static boolean hasItem(Item item) {
         return inventory.contains(item);
- 
+    }
+    public static Item findInventoryItem(String name) {
+    	for (Item item : inventory) {
+    		if (item.getName().equalsIgnoreCase(name)) {
+    			return item;
+    			}
+    		}
+    	return null;
     }
     public static void loadRoomDescriptions() {
         try (Scanner fileScan =
@@ -125,6 +135,20 @@ public class Game {
     		npc.talk();
     	}
     }
+    public static void giveItem(String itemName,String npcName) {
+    	NPC npc = currentRoom.getNPC(npcName);
+    	if (npc == null) {
+    		print("There is no " + npcName + " here.");
+    		return;
+    	}
+    	Item item = findInventoryItem(itemName);
+    		if (item == null) {
+    			print("You do not have the "+ itemName + ".");
+    	return;
+    	}
+    		npc.give(item);
+}
+
     public static void travel(String direction) {
         int exit = -1;
         switch (direction.toLowerCase()) {
@@ -230,6 +254,16 @@ public class Game {
             		talkNPC(itemName);
             	}
             	break;
+            case "give":
+                int toIndex = itemName.lastIndexOf(" to ");
+                if (toIndex <= 0 || toIndex + 4 >= itemName.length()) {
+                    print("Try: give [item] to [character]");
+                } else {
+                    String givenItem = itemName.substring(0, toIndex).trim();
+                    String character = itemName.substring( toIndex + 4).trim();
+                    giveItem(givenItem, character);
+                }
+                break;
             case "help":
                 print("Commands:");
                 print("look");
@@ -241,6 +275,7 @@ public class Game {
                 print("read [item]");
                 print("use [item]");
                 print("talk [character]");
+                print("give [item] to [character]");
                 print("exit");
                 break;
             case "exit":

@@ -3,6 +3,7 @@ package game;
 public class Milo extends NPC {
 
     private int convoNumber;
+    private boolean recievedGlasses = false;
 
     public Milo() {
         super("milo");
@@ -28,6 +29,25 @@ public class Milo extends NPC {
                 say("Thanks for talking to me! Bye!");
                 break;
         }
+    }
+    @Override
+    public void give(Item item) {
+        if (!item.getName().equalsIgnoreCase("glasses")) {
+            super.give(item);
+            return;
+        }
+        if (recievedGlasses) {
+            say("You already gave me my glasses!");
+            return;
+        }
+        Game.removeInventoryItem(item);
+        Game.print("You hand Milo his glasses.");
+        say("You found my glasses! Thank you! "
+                + "Here, take my chips!");
+        Game.addInventoryItem(new Item("chips"));
+        Game.print("Milo gives you chips.");
+        recievedGlasses = true;
+        convoNumber = 4; 
     }
 
     private void conversation0() {

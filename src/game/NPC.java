@@ -29,7 +29,10 @@ public class NPC implements Serializable {
     public void talk() {
         Game.print("You can't talk to " + name + ".");
     }
-
+    public void give(Item item) {
+        Game.print(name + " doesn't want the "
+                + item.getName() + ".");
+    }
     public int getResponse(String[] responses) {
 
         String options = "";
